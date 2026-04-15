@@ -75,6 +75,9 @@ filegroup(
             "lib/clang/*/lib/**/*.dylib",
             # clang_rt.*.o supply crtbegin and crtend sections.
             "lib/**/clang_rt.*.o",
+            # ld.lld runtime dependency — bundled in the tarball so the
+            # sandbox can see it via ld.lld's $ORIGIN/../lib RPATH.
+            "lib/libxml2.so*",
         ],
         allow_empty = True,
         exclude = [
